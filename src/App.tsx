@@ -36,11 +36,11 @@ import SearchMigrant from './pages/govt/SearchMigrant';
 // Layout component for authenticated users
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="min-h-screen landing-bg">
+    <div className="min-h-screen landing-bg flex flex-col">
       <Navbar />
-      <div className="flex">
-        <Sidebar />
-        <main className="flex-1 p-8">
+      <div className="flex flex-1 flex-col md:flex-row">
+        <Sidebar className="w-full md:w-64" />
+        <main className="flex-1 p-4 sm:p-6 md:p-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

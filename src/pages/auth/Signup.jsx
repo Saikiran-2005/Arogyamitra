@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FileText, Mail, Lock, User, Phone } from 'lucide-react';
+import { FileText, Mail, Lock, User, Phone, Eye, EyeOff } from 'lucide-react';
 import { signUp } from '../../firebase/authService';
 import { getHospitals } from '../../firebase/firestoreService';
 import { toast } from '@/hooks/use-toast';
@@ -26,6 +26,7 @@ const Signup = () => {
     role: '',
     hospitalId: '',
   });
+  const [showPassword, setShowPassword] = useState(false);
   const [hospitals, setHospitals] = useState([]);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -289,13 +290,22 @@ const Signup = () => {
                   <Input
                     id="password"
                     name="password"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     placeholder="Enter your password"
                     value={formData.password}
                     onChange={handleChange}
-                    className="form-input pl-12 h-12 text-lg"
+                    className="form-input pl-12 h-12 text-lg pr-12"
                     required
                   />
+                  <button
+                    type="button"
+                    className="absolute right-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 focus:outline-none"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    tabIndex={-1}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  </button>
                 </div>
               </motion.div>
 

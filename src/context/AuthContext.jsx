@@ -14,27 +14,7 @@ export const useAuth = () => {
 };
 
 export const AuthProvider = ({ children }) => {
-  // Force logout on browser/tab close
-  useEffect(() => {
-    const handleUnload = () => {
-      localStorage.clear();
-      sessionStorage.clear();
-      // Force Firebase sign out
-      if (auth.currentUser) {
-        // signOut is async, but we want to trigger it on unload
-        // so we use the non-blocking promise
-        import('firebase/auth').then(({ signOut }) => {
-          signOut(auth);
-        });
-      }
-    };
-    window.addEventListener('beforeunload', handleUnload);
-    window.addEventListener('unload', handleUnload);
-    return () => {
-      window.removeEventListener('beforeunload', handleUnload);
-      window.removeEventListener('unload', handleUnload);
-    };
-  }, []);
+  // Removed forced logout on browser/tab close to allow session persistence
   const [user, setUser] = useState(null);
   const [userData, setUserData] = useState(null);
   const [loading, setLoading] = useState(true);

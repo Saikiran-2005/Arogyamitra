@@ -176,7 +176,7 @@ const LandingPage = () => {
               className="text-center mb-16"
             >
               <h2 className="text-4xl font-bold landing-text mb-4">
-                Why Choose <span className="landing-primary bg-clip-text text-transparent">Arogyamitra</span>?
+                Why Choose <span className="landing-primary bg-clip-text text-white">Arogyamitra</span>?
               </h2>
               <p className="text-xl landing-text-secondary max-w-3xl mx-auto">
                 Built with security, privacy, and ease of use in mind to serve the unique needs 
@@ -234,7 +234,7 @@ const LandingPage = () => {
                 </Button>
               </Link>
               <Link to="/login">
-                <Button size="lg" variant="outline" className="text-lg px-8 py-4 border-white/30 text-white hover:bg-white/10">
+                <Button size="lg" variant="outline" className="text-lg px-8 py-4 border-white/10 text-white hover:bg-black/10">
                   Sign In
                 </Button>
               </Link>
